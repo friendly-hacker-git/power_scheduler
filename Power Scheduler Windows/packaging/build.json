@@ -1,0 +1,38 @@
+{
+  "name": "shutdown-scheduler",
+  "app": "Shutdown Scheduler",
+  "version": "1.0.0",
+  "release": 1,
+  "summary": "Schedule reboots and shutdowns for Windows",
+  "description": [
+    "Windows port of the Linux Power Scheduler (system).",
+    "Schedules one-time and recurring reboots/shutdowns, quick actions,",
+    "activity log, reboot duration countdown, boot start via Task Scheduler.",
+    "UI in 45 languages (English fallback)."
+  ],
+  "homepage": "https://github.com/opencode-ai/shutdown-scheduler",
+  "license": "CC0-1.0",
+  "maintainer": "Open Code (AI) with @FriendlyHacker <noreply@localhost>",
+  "targets": [
+    "exe"
+  ],
+  "outputs": {
+    "exe_app": "Shutdown_Scheduler.exe",
+    "exe_setup": "Shutdown_Scheduler_Install.exe",
+    "exe_uninstall": "Shutdown_Scheduler_Uninstall.exe"
+  },
+  "windows": {
+    "source": "windows/app",
+    "entry": "ShutdownScheduler.ps1",
+    "setup_source": "windows/setup",
+    "setup_entry": "setup.ps1",
+    "uninstall_source": "windows/setup",
+    "uninstall_entry": "uninstall-exe-entry.ps1"
+  },
+  "signing": {
+    "cert": "packaging/certs/shutdown-scheduler.crt",
+    "key": "packaging/certs/shutdown-scheduler.key",
+    "name": "Shutdown Scheduler",
+    "url": "https://opencode.ai"
+  }
+}

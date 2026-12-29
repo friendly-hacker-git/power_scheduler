@@ -1,0 +1,32 @@
+# Made with Open Code (AI) for the world
+# ============================================================================
+#  POWER SCHEDULER - SYSTEMD UNIT (system edition)
+# ============================================================================
+#  The service runs as root on purpose: reboot/shutdown need root rights and
+#  the configured web port may be below 1024. It starts automatically at boot.
+# ============================================================================
+
+[Unit]
+Description=Power Scheduler (root web service)
+Documentation=file:///opt/power-scheduler/project_infos/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/power-scheduler
+ExecStart=/opt/power-scheduler/start-server.sh
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+KillMode=mixed
+UMask=0077
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+ReadWritePaths=/opt/power-scheduler /etc/power-scheduler /var/lib/power-scheduler
+
+[Install]
+WantedBy=multi-user.target

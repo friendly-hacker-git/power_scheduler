@@ -1,0 +1,20 @@
+#!/bin/sh
+# Made with Open Code (AI) for the world
+set -e
+
+if [ -r /usr/share/power-scheduler/package-common.sh ]; then
+    . /usr/share/power-scheduler/package-common.sh
+    ps_stop_service
+    case "$1" in
+        remove|deconfigure) ps_disable_service ;;
+    esac
+else
+    systemctl stop power-scheduler.service >/dev/null 2>&1 || true
+    case "$1" in
+        remove|deconfigure)
+            systemctl disable power-scheduler.service >/dev/null 2>&1 || true
+            ;;
+    esac
+fi
+
+exit 0

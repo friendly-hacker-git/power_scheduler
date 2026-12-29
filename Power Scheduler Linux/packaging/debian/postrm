@@ -1,0 +1,11 @@
+#!/bin/sh
+# Made with Open Code (AI) for the world
+set -e
+
+if [ "$1" = "purge" ]; then
+    rm -rf /etc/power-scheduler /var/lib/power-scheduler
+    rm -f /root/power-scheduler-initial-password.txt
+fi
+
+systemctl daemon-reload >/dev/null 2>&1 || true
+exit 0

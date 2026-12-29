@@ -1,0 +1,569 @@
+@charset "UTF-8";
+
+/* Made with Open Code (AI) for the world */
+
+/* ===================================================================================== */
+/*  CUSTOM.CSS  –  POWER SCHEDULER                                                       */
+/*  ===================================================================================== */
+/*                                                                                       */
+/*  This file contains ONLY the rules that belong to THIS project.                       */
+/*  Shared look (links, header, theme switch, footer, buttons) lives in                  */
+/*  "my-design-general.css" and is loaded through "base.layout.css" BEFORE this file.    */
+/*                                                                                       */
+/*  Pages:                                                                               */
+/*    • index.html                 – redirect to "Power Scheduler/"                      */
+/*    • Power Scheduler/index.php  – reboot / shutdown schedules (body class             */
+/*                                   "page-scheduler")                                   */
+/*    • Power Scheduler/settings/  – users, server and translation settings              */
+/*                                   (body class "page-settings")                         */
+/*    • Power Scheduler/scripts/login.php – login page (body class "page-login")         */
+/* ===================================================================================== */
+
+/* ===================================================================================== */
+/*  PAGE SUBTITLE + SECURITY HINT                                                        */
+/* ===================================================================================== */
+
+.page-subtitle {
+    color: var(--text-muted);
+    margin: 0 0 .5rem 0;
+}
+
+.sched-security {
+    margin: 0 0 1.25rem 0;
+    font-size: .85rem;
+    color: var(--text-muted);
+}
+
+/* ===================================================================================== */
+/*  STATUS HEADER ACTIONS                                                               */
+/* ===================================================================================== */
+/*  The page title is centered and underlined (see ".status-header" / ".status-title"   */
+/*  in my-design-general.css), while the buttons sit together on the right side.        */
+
+.status-header .header-actions {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+/* The settings link (gear icon) looks exactly like the theme switch. The class
+   "theme-toggle" is reused for that, only the underline of the link is removed. */
+a.theme-toggle.settings-btn {
+    text-decoration: none;
+}
+
+/* ===================================================================================== */
+/*  ACCENT COLOUR: POWER BLUE                                                           */
+/* ===================================================================================== */
+
+.page-scheduler,
+.page-settings,
+.page-redirect {
+    --accent:      #4f8cff;
+    --accent-soft: #1b2f57;
+    --accent-text: #07101f;
+}
+html[data-theme='light'] .page-scheduler,
+html[data-theme='light'] .page-settings,
+html[data-theme='light'] .page-redirect {
+    --accent:      #1d5fd6;
+    --accent-soft: #dbe8ff;
+    --accent-text: #ffffff;
+}
+
+/* Keep the padded main column inside the viewport (the shared core uses
+   width:100% + padding; without border-box this causes a horizontal bar). */
+.page-scheduler .ym-col3,
+.page-settings .ym-col3,
+.page-redirect .ym-col3 {
+    box-sizing: border-box;
+}
+
+/* Tab colours: reboot = amber, shutdown = red. */
+.page-scheduler {
+    --reboot:   #f59e0b;
+    --shutdown: #ef4444;
+}
+html[data-theme='light'] .page-scheduler {
+    --reboot:   #b45309;
+    --shutdown: #dc2626;
+}
+
+/* ===================================================================================== */
+/*  SCHEDULER STATUS BAR                                                                */
+/* ===================================================================================== */
+
+.sched-statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem 1.1rem;
+    margin-bottom: 1rem;
+    padding: .7rem .9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    font-size: .9rem;
+}
+
+.sched-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--text-muted);
+}
+.sched-status.is-ok    { color: #2cc05a; }
+.sched-status.is-error { color: var(--danger); }
+.sched-status.is-warn  { color: var(--reboot); }
+
+.sched-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 auto;
+}
+
+.sched-time {
+    margin-left: auto;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ===================================================================================== */
+/*  TABS (REBOOT / SHUTDOWN)                                                            */
+/* ===================================================================================== */
+
+.sched-tabs {
+    display: flex;
+    gap: .25rem;
+    margin-top: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.sched-tab {
+    padding: .7rem 1.5rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+}
+.sched-tab:hover { color: var(--text); }
+.sched-tab.is-active[data-color='reboot'] {
+    color: var(--reboot);
+    border-bottom-color: var(--reboot);
+}
+.sched-tab.is-active[data-color='shutdown'] {
+    color: var(--shutdown);
+    border-bottom-color: var(--shutdown);
+}
+
+.sched-panel { display: none; }
+.sched-panel.is-active { display: block; }
+
+/* ===================================================================================== */
+/*  ADD FORM                                                                            */
+/* ===================================================================================== */
+
+.sched-form {
+    margin: 1.25rem 0 1.5rem;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+}
+
+.sched-form-head {
+    margin-bottom: .9rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--heading);
+}
+
+.sched-form-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr .8fr;
+    gap: 1rem;
+    align-items: end;
+}
+
+.sched-form input[type='date'],
+.sched-form input[type='time'] {
+    padding: .55rem .65rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+    color-scheme: dark;
+}
+html[data-theme='light'] .sched-form input[type='date'],
+html[data-theme='light'] .sched-form input[type='time'] {
+    color-scheme: light;
+}
+.sched-form input[type='date']:focus,
+.sched-form input[type='time']:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.sched-radio {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .2rem 0;
+    color: var(--text);
+    font-size: .95rem;
+    cursor: pointer;
+}
+.sched-radio input,
+.sched-day input {
+    accent-color: var(--accent);
+}
+
+.sched-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: .15rem;
+}
+
+.sched-day {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .35rem .7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+/* ===================================================================================== */
+/*  SCHEDULE LIST                                                                       */
+/* ===================================================================================== */
+
+.sched-heading {
+    margin: 1.5rem 0 .6rem;
+    font-size: 1.05rem;
+    color: var(--heading);
+}
+
+.sched-empty {
+    margin: 0 0 1rem;
+    padding: 1rem;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
+    background: var(--surface-2);
+}
+
+.sched-list {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.sched-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+}
+.sched-item.is-disabled { opacity: .6; }
+
+.sched-item-main { min-width: 0; }
+
+.sched-item-title {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.sched-item-meta {
+    margin-top: .2rem;
+    font-size: .88rem;
+    color: var(--text-muted);
+}
+.sched-item-meta strong { color: var(--text); }
+
+.sched-pill {
+    display: inline-block;
+    margin-left: .5rem;
+    padding: .05rem .45rem;
+    border-radius: 999px;
+    background: var(--surface-3);
+    color: var(--text-muted);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.sched-item-actions {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    flex: 0 0 auto;
+}
+.sched-item-actions form { margin: 0; }
+
+.mini-btn {
+    padding: .35rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface-3);
+    color: var(--text);
+    font-size: .85rem;
+    cursor: pointer;
+}
+.mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+.mini-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+/* ===================================================================================== */
+/*  RECENT ACTIVITY                                                                     */
+/* ===================================================================================== */
+
+.sched-activity {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    overflow: hidden;
+}
+
+.sched-activity-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .35rem .7rem;
+    padding: .55rem .9rem;
+    border-top: 1px solid var(--border);
+    font-size: .88rem;
+}
+.sched-activity-item:first-child { border-top: 0; }
+
+.sched-activity-time {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sched-activity-text { color: var(--text); }
+
+.sched-badge {
+    padding: .05rem .45rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    white-space: nowrap;
+}
+.sched-badge.is-ok      { color: #2cc05a; border-color: #2cc05a; }
+.sched-badge.is-error   { color: var(--danger); border-color: var(--danger); }
+.sched-badge.is-missed  { color: var(--reboot); border-color: var(--reboot); }
+.sched-badge.is-dry     { color: var(--accent); border-color: var(--accent); }
+
+.sched-hint {
+    margin: 1.25rem 0 0;
+    font-size: .82rem;
+    color: var(--text-muted);
+}
+
+/* ===================================================================================== */
+/*  SMALL SCREENS                                                                       */
+/* ===================================================================================== */
+
+@media (max-width: 760px) {
+    .sched-form-grid { grid-template-columns: 1fr; }
+    .sched-statusbar { flex-direction: column; align-items: flex-start; }
+    .sched-time { margin-left: 0; }
+    .sched-item { flex-direction: column; align-items: flex-start; }
+    .sched-item-actions { width: 100%; }
+    .sched-tab { flex: 1; padding: .7rem .5rem; }
+}
+
+/* ===================================================================================== */
+/*  HEADER QUICK ACTIONS: REBOOT + SHUTDOWN                                             */
+/* ===================================================================================== */
+/*  Both buttons reuse .theme-toggle, so they are exactly as large as the settings      */
+/*  button (40x40). The SVG files already carry the WoL reboot amber and the red        */
+/*  shutdown colour, so the dark-theme invert filter must NOT touch them.               */
+
+.power-btn .theme-icon { filter:none; }
+.power-btn.reboot-btn:hover { border-color:#f59e0b; }
+.power-btn.shutdown-btn:hover { border-color:var(--danger); }
+
+#power-result { margin:0 0 1rem 0; }
+
+/* ===================================================================================== */
+/*  LOGIN PAGE                                                                          */
+/* ===================================================================================== */
+
+.login-subtitle {
+    color: var(--text-muted);
+    font-size: .9rem;
+    margin: -1rem 0 1.25rem 0;
+}
+
+.page-login {
+    --accent:      #4f8cff;
+    --accent-soft: #1b2f57;
+    --accent-text: #07101f;
+}
+html[data-theme='light'] .page-login {
+    --accent:      #1d5fd6;
+    --accent-soft: #dbe8ff;
+    --accent-text: #ffffff;
+}
+
+.corner-watermark {
+    position: fixed;
+    right: .5rem;
+    bottom: .25rem;
+    font-size: 5pt;
+    color: var(--text-muted);
+    opacity: .8;
+    pointer-events: none;
+}
+
+/* ===================================================================================== */
+/*  SMALL SCREENS                                                                       */
+/* ===================================================================================== */
+
+@media (max-width: 640px) {
+    .status-header .header-actions { gap:.35rem; }
+    .status-header .status-title { font-size:1.15rem; }
+
+    /* Keep the header usable: show only the arrow of the logout/back button. */
+    .status-header .logout-btn {
+        font-size: 0;
+        padding: .55rem .7rem;
+    }
+    .status-header .logout-btn::before {
+        content: "\2190";
+        font-size: 1rem;
+        line-height: 1;
+    }
+}
+
+/* The main page has four quick-action buttons. On narrow screens the title and
+   logout stay in the first row; the action buttons move to a second row so
+   nothing overlaps. */
+@media (max-width: 900px) {
+    .page-scheduler .status-header {
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:.4rem .6rem;
+    }
+    .page-scheduler .status-header .header-left,
+    .page-scheduler .status-header .header-actions {
+        position:static;
+        transform:none;
+    }
+    .page-scheduler .status-header .header-left { flex:0 0 auto; }
+    .page-scheduler .status-header .status-title {
+        flex:1 1 auto;
+        font-size:1.2rem;
+    }
+    .page-scheduler .status-header .header-actions {
+        flex:1 1 100%;
+        justify-content:center;
+    }
+}
+
+/* The settings header has back + logout on the left. On phones the title gets
+   its own row so those buttons cannot overlap it. */
+@media (max-width: 640px) {
+    .page-settings .status-header {
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:.4rem .6rem;
+    }
+    .page-settings .status-header .header-left,
+    .page-settings .status-header .header-actions {
+        position:static;
+        transform:none;
+    }
+    .page-settings .status-header .status-title {
+        order:1;
+        flex:1 1 100%;
+        text-align:center;
+        font-size:1.15rem;
+    }
+    .page-settings .status-header .header-left {
+        order:2;
+        margin-right:auto;
+    }
+    .page-settings .status-header .header-actions { order:3; }
+}
+
+/* ===================================================================================== */
+/*  BIG "RUNNING" MODAL (reboot/shutdown has been triggered)                             */
+/* ===================================================================================== */
+/*  Shown the moment a reboot or shutdown starts (manual quick action OR automatic
+    schedule). It is NOT dismissable: no close button, clicking the edge does
+    nothing, Escape does not close it. The box takes 50% of the screen width and
+    height. For a REBOOT a countdown line sits at the bottom ("The page reloads
+    automatically in m:ss") – it only stands out MINIMALLY from the background
+    (muted colour + slight transparency), exactly as specified. */
+.power-run-overlay {
+    position:fixed;
+    inset:0;
+    background:rgba(8, 10, 14, .66);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+}
+.power-run-overlay[hidden] { display:none; }
+.power-run-box {
+    box-sizing:border-box;    /* 50vw/50vh gelten INKL. Rahmen + Padding */
+    width:50vw;
+    height:50vh;
+    min-width:320px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1.1rem;
+    padding:1.5rem;
+    text-align:center;
+    box-shadow:0 18px 60px rgba(0, 0, 0, .4);
+}
+.power-run-title {
+    margin:0;
+    font-size:1.9rem;
+    color:var(--text);
+}
+.power-run-countdown {
+    margin:0;
+    font-size:.95rem;
+    /* Only a minimal contrast against the box background. */
+    color:var(--text-muted);
+    opacity:.55;
+}
+@media (max-width: 700px) {
+    /* 50vw would be too narrow for the text on phones – the box keeps the
+       50% idea vertically and takes almost the full width horizontally. */
+    .power-run-box { width:92vw; height:50vh; }
+    .power-run-title { font-size:1.4rem; }
+}

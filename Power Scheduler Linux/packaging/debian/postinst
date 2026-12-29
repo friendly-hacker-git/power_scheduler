@@ -1,0 +1,12 @@
+#!/bin/sh
+# Made with Open Code (AI) for the world
+set -e
+
+if [ -r /usr/share/power-scheduler/package-common.sh ]; then
+    . /usr/share/power-scheduler/package-common.sh
+    ps_after_install
+else
+    echo "Power Scheduler: WARNING: package helper is missing." >&2
+fi
+
+exit 0

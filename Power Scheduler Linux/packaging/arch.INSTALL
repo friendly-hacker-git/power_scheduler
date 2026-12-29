@@ -1,0 +1,64 @@
+# Made with Open Code (AI) for the world
+# Arch Linux install script for power-scheduler.
+
+_migrate_old_layout() {
+    PS_APP="/opt/power-scheduler"
+    PS_ETC="/etc/power-scheduler"
+    PS_VAR="/var/lib/power-scheduler"
+
+    install -d -m 0755 "$PS_ETC"
+
+    if [ -d "$PS_APP/Power Scheduler/settings" ]; then
+        for file in php-auth-config.php server-config.php translation-config.php; do
+            src="$PS_APP/Power Scheduler/settings/$file"
+            if [ -f "$src" ] && [ ! -L "$src" ]; then
+                if [ ! -e "$PS_ETC/$file" ]; then
+                    cp -a "$src" "$PS_ETC/$file"
+                fi
+                rm -f "$src"
+            fi
+        done
+    fi
+
+    if [ -d "$PS_APP/data" ] && [ ! -L "$PS_APP/data" ]; then
+        install -d -m 0700 "$PS_VAR"
+        cp -a "$PS_APP/data/." "$PS_VAR/"
+        rm -rf "$PS_APP/data"
+    fi
+}
+
+_run_post_install() {
+    if [ -r /usr/share/power-scheduler/package-common.sh ]; then
+        . /usr/share/power-scheduler/package-common.sh
+        ps_after_install
+    else
+        echo "Power Scheduler: WARNING: package helper is missing." >&2
+    fi
+}
+
+pre_install() {
+    systemctl stop power-scheduler.service >/dev/null 2>&1 || true
+    _migrate_old_layout
+}
+
+post_install() {
+    _run_post_install
+}
+
+pre_upgrade() {
+    systemctl stop power-scheduler.service >/dev/null 2>&1 || true
+    _migrate_old_layout
+}
+
+post_upgrade() {
+    _run_post_install
+}
+
+pre_remove() {
+    systemctl stop power-scheduler.service >/dev/null 2>&1 || true
+    systemctl disable power-scheduler.service >/dev/null 2>&1 || true
+}
+
+post_remove() {
+    systemctl daemon-reload >/dev/null 2>&1 || true
+}

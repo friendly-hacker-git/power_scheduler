@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- Made with Open Code (AI) for the world -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview – Shutdown Scheduler (Windows)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+        margin: 0; padding: 18px; background: #1b1d23; color: #e6e9ee;
+        font-family: "Segoe UI", system-ui, sans-serif;
+    }
+    .pv-label { margin: 0 0 8px; font-size: .85rem; opacity: .8; }
+    .pv-section { max-width: 860px; margin: 0 auto 28px; }
+    .win {
+        background: #24262e; border: 1px solid #3a3d48; border-radius: 8px;
+        overflow: hidden;
+    }
+    .win-titlebar {
+        background: #2d303a; padding: 8px 12px; font-size: .8rem; color: #aab;
+        border-bottom: 1px solid #3a3d48; display: flex; justify-content: space-between;
+    }
+    .win-body { padding: 0; }
+    .win-head { padding: 14px 16px; border-bottom: 1px solid #3a3d48; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .win-head h1 { margin: 0; font-size: 1.15rem; }
+    .win-head .sub { color: #8a90a0; font-size: .8rem; margin-top: 4px; }
+    .btn { background: #3a3d48; color: #e6e9ee; border: 1px solid #4a4e5c; border-radius: 4px; padding: 8px 14px; font-size: .85rem; }
+    .btn.danger { background: #5c2a2a; border-color: #7c3b3b; }
+    .btn.warn { background: #5c4a1e; border-color: #8a6a2a; }
+    .tabs { display: flex; gap: 0; border-bottom: 1px solid #3a3d48; }
+    .tab { padding: 10px 18px; font-size: .85rem; color: #8a90a0; border-bottom: 2px solid transparent; }
+    .tab.active { color: #e6e9ee; border-bottom-color: #6ea8fe; }
+    .cols { display: flex; gap: 0; }
+    .col { flex: 1; padding: 12px 16px; }
+    .col h3 { margin: 0 0 8px; font-size: .9rem; color: #ccd; }
+    .list { border: 1px solid #3a3d48; border-radius: 4px; background: #1e2027; min-height: 130px; padding: 8px; font-size: .8rem; }
+    .list .row { padding: 6px 4px; border-bottom: 1px solid #2a2d36; color: #cfd4e0; }
+    .list .row.off { color: #667; text-decoration: line-through; }
+    .modal-demo { margin: 0; }
+    .run-overlay { position: relative; background: rgba(0,0,0,.5); padding: 40px; display: flex; align-items: center; justify-content: center; }
+    .run-box { background: #24262e; border: 1px solid #3a3d48; border-radius: 8px; width: 50%; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    .run-title { font-size: 1.3rem; font-weight: 700; text-align: center; }
+    .run-count { color: #6a7080; font-size: .85rem; }
+    .status { display: flex; justify-content: space-between; padding: 8px 14px; background: #2d303a; border-top: 1px solid #3a3d48; font-size: .78rem; color: #8a90a0; }
+    .field { display: flex; gap: 10px; align-items: center; margin: 10px 0; font-size: .85rem; }
+    .field input { background: #1e2027; border: 1px solid #4a4e5c; color: #e6e9ee; border-radius: 4px; padding: 6px 8px; }
+    .check { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-size: .85rem; }
+    .note { font-size: .78rem; color: #6a7080; margin: 6px 0 0; }
+    footer { text-align: center; padding: 14px; font-size: .8rem; color: #8a90a0; }
+  </style>
+</head>
+<body>
+
+  <p class="pv-label"><strong>UI 1 · Main window</strong> – schedule lists (reboots + shutdowns) with add / enable-disable / delete, quick actions, activity and settings tabs. Status bar shows the running scheduler.</p>
+  <div class="pv-section">
+    <div class="win">
+      <div class="win-titlebar"><span>Shutdown Scheduler 1.0.0</span><span>— □ ✕</span></div>
+      <div class="win-head">
+        <div>
+          <h1>Shutdown Scheduler</h1>
+          <div class="sub">Schedule reboots and shutdowns for this Windows machine.</div>
+        </div>
+        <div>
+          <span class="btn warn">Reboot now</span>
+          <span class="btn danger">Shut down now</span>
+        </div>
+      </div>
+      <div class="tabs">
+        <span class="tab active">Schedules</span>
+        <span class="tab">Activity</span>
+        <span class="tab">Settings</span>
+      </div>
+      <div class="win-body">
+        <div class="cols">
+          <div class="col">
+            <h3>Scheduled reboots</h3>
+            <div class="list">
+              <div class="row">Once on 2026-12-01 at 03:00 &nbsp;|&nbsp; next: 2026-12-01 03:00</div>
+              <div class="row">Every Mon, Wed, Fri at 04:30 &nbsp;|&nbsp; next: Mon 04:30</div>
+              <div class="row off">Once on 2026-11-20 at 22:00</div>
+            </div>
+            <div style="margin-top:10px"><span class="btn">Add reboot schedule</span></div>
+          </div>
+          <div class="col">
+            <h3>Scheduled shutdowns</h3>
+            <div class="list">
+              <div class="row">Every Sun at 23:30 &nbsp;|&nbsp; next: Sun 23:30</div>
+              <div class="row">Once on 2026-12-24 at 02:00 &nbsp;|&nbsp; next: 2026-12-24 02:00</div>
+            </div>
+            <div style="margin-top:10px"><span class="btn">Add shutdown schedule</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="status">
+        <span>Scheduler is running &nbsp;|&nbsp; Server time: 2026-11-28 01:20:44</span>
+        <span>Made with Open Code (AI) for the world</span>
+      </div>
+    </div>
+    <p class="note">Add dialog: One-time (date + time) or Recurring (weekdays + time). One-time schedules that are more than 10 minutes late are skipped – same rule as the Linux version.</p>
+  </div>
+
+  <p class="pv-label"><strong>UI 2 · The big “running” modal</strong> (after a confirmed action) – 50 % of the screen, not dismissable. Reboot shows the countdown (from the “reboot duration” setting) and reloads the window at zero; shutdown stays open until the machine goes down.</p>
+  <div class="pv-section">
+    <div class="run-overlay">
+      <div class="run-box">
+        <div class="run-title">The device is being restarted</div>
+        <div class="run-count">The page reloads automatically in 5:00</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="pv-label"><strong>UI 3 · Settings tab</strong> – reboot duration (minutes + seconds, default 5:00, at least 30 s) and the optional boot start (background scheduler, highest rights, no UAC prompt).</p>
+  <div class="pv-section">
+    <div class="win">
+      <div class="win-body" style="padding:16px">
+        <h3 style="margin:0 0 6px; font-size:.9rem; color:#ccd">Reboot duration (minutes : seconds)</h3>
+        <p class="note" style="margin:0 0 10px">After a confirmed reboot the window waits this long and then reloads to a clean state. Adjust it to the device you use.</p>
+        <div class="field">
+          <input type="text" value="5" style="width:70px"> :
+          <input type="text" value="00" style="width:60px">
+        </div>
+        <div class="check"><input type="checkbox" checked> Start with Windows (background scheduler)</div>
+        <div><span class="btn">Save settings</span></div>
+      </div>
+      <div class="status">
+        <span>Scheduler is running</span>
+        <span>Made with Open Code (AI) for the world</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="pv-label" style="margin-top:14px"><strong>Languages</strong> – the whole UI ships in 45 languages (every European language + Russian, Hindi, Chinese, Japanese, Korean; English as fallback). The language follows the Windows display language; a <code>language</code> entry in the config overrides it.</p>
+  <footer>Made with Open Code (AI) for the world · static preview, fully standalone</footer>
+</body>
+</html>
