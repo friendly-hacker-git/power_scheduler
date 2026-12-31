@@ -298,10 +298,24 @@ function Set-Autostart([bool]$Enable) {
     $existing = Get-ScheduledTask -TaskName 'Shutdown Scheduler' -ErrorAction SilentlyContinue
     if ($Enable) {
         if ($existing) { return @{ ok = $true; message = 'Autostart is already active.' } }
-        $launcher = '"' + $PSCommandPath + '"'
+        # Point the task at the INSTALLED launcher - never at $PSCommandPath:
+        # inside the app SFX that path sits in a temp dir that is deleted
+        # right after the extraction, which would break the boot task.
+        $installDir = Join-Path $env:LOCALAPPDATA 'Programs\ShutdownScheduler'
+        $launcher = Join-Path $installDir 'Shutdown_Scheduler.exe'
+        if (Test-Path -LiteralPath $launcher) {
+            $action = New-ScheduledTaskAction -Execute $launcher
+        } else {
+            # Script install (root install.ps1 without EXE): use the
+            # installed launcher script instead.
+            $script = Join-Path $installDir 'ShutdownScheduler.ps1'
+            if (-not (Test-Path -LiteralPath $script)) {
+                return @{ ok = $false; message = 'Autostart needs an installed program (run the installer first).' }
+            }
+            $action = New-ScheduledTaskAction -Execute 'powershell.exe' `
+                -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$script`""
+        }
         # Start at logon with highest rights so no UAC prompt appears.
-        $action = New-ScheduledTaskAction -Execute 'powershell.exe' `
-            -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File $launcher"
         $trigger = New-ScheduledTaskTrigger -AtLogOn
         $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME `
             -LogonType Interactive -RunLevel Highest

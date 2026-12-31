@@ -1,7 +1,7 @@
 {
   "name": "shutdown-scheduler",
   "app": "Shutdown Scheduler",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "release": 1,
   "summary": "Schedule reboots and shutdowns for Windows",
   "description": [
@@ -10,7 +10,7 @@
     "activity log, reboot duration countdown, boot start via Task Scheduler.",
     "UI in 45 languages (English fallback)."
   ],
-  "homepage": "https://github.com/opencode-ai/shutdown-scheduler",
+  "homepage": "https://github.com/friendly-hacker-git/power_scheduler",
   "license": "CC0-1.0",
   "maintainer": "Open Code (AI) with @FriendlyHacker <noreply@localhost>",
   "targets": [
@@ -27,7 +27,8 @@
     "setup_source": "windows/setup",
     "setup_entry": "setup.ps1",
     "uninstall_source": "windows/setup",
-    "uninstall_entry": "uninstall-exe-entry.ps1"
+    "uninstall_entry": "uninstall-exe-entry.ps1",
+    "embed_uninstall_exe": true
   },
   "signing": {
     "cert": "packaging/certs/shutdown-scheduler.crt",

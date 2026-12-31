@@ -65,7 +65,9 @@ function Run-MainWindow {
     $tabs = New-Object System.Windows.Forms.TabControl
     $tabs.Dock = 'Fill'
     $form.Controls.Add($tabs)
-    $form.Controls.Add($head).BringToFront()
+    # Controls.Add() returns void - chain .BringToFront() on the CONTROL.
+    $form.Controls.Add($head)
+    $head.BringToFront()
 
     # ================= TAB: schedules =====================================
     $tabSchedules = New-Object System.Windows.Forms.TabPage((T 'tabSchedules'))
@@ -370,7 +372,7 @@ function Run-MainWindow {
 
     $settingsPanel = New-Object System.Windows.Forms.Panel
     $settingsPanel.Dock = 'Fill'
-    $settingsPanel.Padding = '16'
+    $settingsPanel.Padding = New-Object System.Windows.Forms.Padding(16)
     $tabSettings.Controls.Add($settingsPanel)
 
     $durationLabel = New-Object System.Windows.Forms.Label
