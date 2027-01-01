@@ -49,10 +49,10 @@ BSDTAR=/path/to/bsdtar RPMBUILD=/path/to/rpmbuild ./packaging/build.sh
 
 ```text
 packages/
-├── Power Scheduler Debian.deb
-├── Power Scheduler Ubuntu.deb
-├── Power Scheduler Fedora.rpm
-├── Power Scheduler Arch.pkg.tar.zst
+├── Power_Scheduler_Debian.deb
+├── Power_Scheduler_Ubuntu.deb
+├── Power_Scheduler_Fedora.rpm
+├── Power_Scheduler_Arch.pkg.tar.zst
 ├── README.md
 ├── LICENSE
 └── SHA256SUMS

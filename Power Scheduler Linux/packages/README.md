@@ -8,10 +8,10 @@ clear.
 
 | System | Package file |
 | ------ | ------------ |
-| Debian | `Power Scheduler Debian.deb` |
-| Ubuntu | `Power Scheduler Ubuntu.deb` |
-| Fedora | `Power Scheduler Fedora.rpm` |
-| Arch Linux | `Power Scheduler Arch.pkg.tar.zst` |
+| Debian | `Power_Scheduler_Debian.deb` |
+| Ubuntu | `Power_Scheduler_Ubuntu.deb` |
+| Fedora | `Power_Scheduler_Fedora.rpm` |
+| Arch Linux | `Power_Scheduler_Arch.pkg.tar.zst` |
 
 The packages install the application to `/opt/power-scheduler`, the systemd
 unit to `/usr/lib/systemd/system`, configuration to `/etc/power-scheduler` and
@@ -24,25 +24,25 @@ dependencies if they are available in the configured repositories.
 Debian:
 
 ```bash
-sudo apt install "./Power Scheduler Debian.deb"
+sudo apt install "./Power_Scheduler_Debian.deb"
 ```
 
 Ubuntu:
 
 ```bash
-sudo apt install "./Power Scheduler Ubuntu.deb"
+sudo apt install "./Power_Scheduler_Ubuntu.deb"
 ```
 
 Fedora:
 
 ```bash
-sudo dnf install "./Power Scheduler Fedora.rpm"
+sudo dnf install "./Power_Scheduler_Fedora.rpm"
 ```
 
 Arch Linux:
 
 ```bash
-sudo pacman -U "Power Scheduler Arch.pkg.tar.zst"
+sudo pacman -U "Power_Scheduler_Arch.pkg.tar.zst"
 ```
 
 The package starts and enables `power-scheduler.service` automatically. Open:

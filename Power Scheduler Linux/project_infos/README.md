@@ -22,22 +22,22 @@ Made with Open Code (AI) for the world
 This is a small web tool for Linux Servers (like your own Linux home server) that schedules reboots and
 shutdowns – one-time or recurring.
 
-Did you ever want to run you server only on demand via Wake on LAN?
-Did you ever miss the power sheduler funktion that most NAS from e.g. Synology or any other brand is shipped
-with on you own server?
-Did you ever experience problems with your servers remote hosting funktionality but were too far away to easily
+Did you ever want to run your server only on demand via Wake on LAN?
+Did you ever miss the power scheduler function that most NAS from e.g. Synology or any other brand is shipped
+with on your own server?
+Did you ever experience problems with your servers remote hosting functionality but were too far away to easily
 go over to your server and simply reboot it?
-Did you ever have a very small test server taht needed to be rebooted over and over again over time but didn't want
+Did you ever have a very small test server that needed to be rebooted over and over again over time but didn't want
 to do all of it by hand every single time?
 Did you ever wanted to do some energy saving power management for your server so it only runs when ever you need
 and is only running when you wake it up and only for a specific amount of time?
 
 Then this tool is for you!
 This tool brings you the power management you know from most NAS right to your server! Well, at least the
-funktionality for automatic reboots and shutdowns or one time reboots and one time shutdowns.
+functionality for automatic reboots and shutdowns or one time reboots and one time shutdowns.
 
 
-You can also use this tool as a local only web-app on you own PC!
+You can also use this tool as a local only web-app on your own PC!
 
 
 This edition installs as a systemd

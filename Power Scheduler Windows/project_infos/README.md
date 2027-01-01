@@ -16,7 +16,7 @@ Made with Open Code (AI) for the world
 
 
 This is a Windows port of the Power Scheduler for Linux.
-It schedules reboots and shutdowns for a windows machine, with quick actions, an
+It schedules reboots and shutdowns for a Windows machine, with quick actions, an
 activity log and the "reboot duration" countdown - everything the Linux
 version does, rebuilt as a native WinForms application.
 
